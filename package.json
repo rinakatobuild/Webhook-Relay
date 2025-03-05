@@ -1,0 +1,19 @@
+{
+  "name": "webhook-relay",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "webhook-relay": "./bin/cli.js"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "test": "node --test",
+    "start": "node ./bin/cli.js serve"
+  },
+  "dependencies": {
+  },
+  "devDependencies": {
+  }
+}
+
