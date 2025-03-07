@@ -2,6 +2,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { URL } from 'node:url';
+import { headerMatches } from '../src/filter.js';
 
 function parseArgs(argv) {
   const args = { _: [] };
@@ -69,6 +70,13 @@ async function serve(args) {
         body: raw.toString(),
       };
       writeFileSync(path, JSON.stringify(record, null, 2));
+      if (args['match-header']) {
+        const ok = headerMatches(req.headers, args['match-header']);
+        if (!ok) {
+          res.writeHead(204);
+          return res.end();
+        }
+      }
       for (const d of dests) await forward(d, req, raw);
       res.writeHead(200, { 'content-type': 'application/json' });
       res.end(JSON.stringify({ ok: true }));
@@ -99,4 +107,3 @@ else if (cmd === 'help' || args.h) {
   // eslint-disable-next-line no-console
   console.log(`Usage: webhook-relay <serve|replay> [options]\n`);
 }
-
