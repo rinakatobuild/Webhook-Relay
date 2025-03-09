@@ -3,6 +3,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { URL } from 'node:url';
 import { headerMatches } from '../src/filter.js';
+import { toBool } from '../src/util.js';
 
 function parseArgs(argv) {
   const args = { _: [] };
@@ -54,6 +55,7 @@ async function serve(args) {
   const outDir = args.out || 'saved';
   if (!existsSync(outDir)) mkdirSync(outDir, { recursive: true });
   const dests = parseDest(args);
+  const quiet = toBool(args.quiet, false);
 
   const server = createServer(async (req, res) => {
     const chunks = [];
@@ -79,7 +81,8 @@ async function serve(args) {
       }
       for (const d of dests) await forward(d, req, raw);
       res.writeHead(200, { 'content-type': 'application/json' });
-      res.end(JSON.stringify({ ok: true }));
+      if (!quiet) res.write(JSON.stringify({ ok: true }));
+      res.end();
     });
   });
   server.listen(port, () => {
