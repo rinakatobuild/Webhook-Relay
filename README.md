@@ -20,6 +20,9 @@ webhook-relay serve --port 8787 --dest http://localhost:3000/hook --dest http://
 webhook-relay replay ./saved/2025-03-09/*.json --dest http://localhost:3000/hook
 ```
 
+## Config notes
+- `--quiet` suppresses JSON body in responses.
+- Files are written under `saved/` with timestamped filenames.
+
 ## Why
 I got tired of juggling ngrok tabs and ad-hoc scripts. This condenses my usual workflow into one small CLI.
-
